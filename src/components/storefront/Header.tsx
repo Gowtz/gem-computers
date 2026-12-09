@@ -70,24 +70,24 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Top Utility Bar */}
-      <div className="border-b border-[#161B20]/8 bg-[#161B20] px-4 py-2 text-xs text-white/90 sm:px-6 lg:px-10">
+      <div className="border-b border-white/[0.06] bg-[#0B0C0E] px-4 py-2 text-xs text-[#A5A9AF] sm:px-6 lg:px-10">
         <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4">
-          <p className="truncate font-normal tracking-wide text-white/85">
+          <p className="truncate font-normal tracking-wide text-[#A5A9AF]">
             {BUSINESS_INFO.announcement}
           </p>
           <div className="hidden items-center gap-4 md:flex shrink-0">
             <a
               href={BUSINESS_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-[#A5A9AF] transition-colors hover:text-white"
             >
               <Phone className="h-3 w-3 text-[#27D0D8]" />
               <span>{BUSINESS_INFO.phoneDisplay}</span>
             </a>
-            <span className="h-3 w-px bg-white/20" />
+            <span className="h-3 w-px bg-white/15" />
             <button
               type="button"
               onClick={() => onOpenQuoteModal("General Enquiry")}
-              className="text-white/85 transition-colors hover:text-[#27D0D8]"
+              className="text-[#A5A9AF] transition-colors hover:text-[#27D0D8]"
             >
               Request Quote
             </button>
@@ -97,10 +97,10 @@ export function Header({
 
       {/* Main Navigation Bar */}
       <div
-        className={`transition-colors duration-200 ${
+        className={`transition-all duration-300 ${
           scrolled
-            ? "border-b border-[#161B20]/10 bg-white shadow-sm"
-            : "border-b border-[#161B20]/6 bg-white"
+            ? "border-b border-white/[0.08] bg-[#101112]/95 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            : "border-b border-white/[0.05] bg-[#101112]/90 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
@@ -110,7 +110,7 @@ export function Header({
             aria-label="Gem Computers Home"
             className="flex items-center text-left transition-opacity hover:opacity-90 shrink-0"
           >
-            <BrandLogo size="md" />
+            <BrandLogo size="md" tone="light" />
           </a>
 
           {/* Desktop Navigation */}
@@ -125,13 +125,13 @@ export function Header({
                 href={item.href}
                 onMouseEnter={() => setHoveredNav(item.label)}
                 onClick={() => handleNavClick(item.filterKey)}
-                className="relative px-3.5 py-2 text-[13.5px] font-medium text-[#161B20]/85 transition-colors hover:text-[#161B20]"
+                className="relative px-3.5 py-2 text-[13.5px] font-medium text-white/75 transition-colors hover:text-white"
               >
                 {hoveredNav === item.label && (
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-[#F6F7F8]"
+                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
                   />
                 )}
                 {item.label}
@@ -145,7 +145,7 @@ export function Header({
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
               aria-label="Toggle product search"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[#161B20]/80 transition-colors hover:bg-[#F6F7F8] hover:text-[#161B20]"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
             >
               {searchOpen ? (
                 <X className="h-[18px] w-[18px]" />
@@ -158,7 +158,7 @@ export function Header({
               type="button"
               onClick={() => onOpenQuoteModal("Account & Support")}
               aria-label="Contact or account enquiry"
-              className="hidden h-9 w-9 items-center justify-center rounded-full text-[#161B20]/80 transition-colors hover:bg-[#F6F7F8] hover:text-[#161B20] sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white sm:flex"
             >
               <User className="h-[18px] w-[18px]" />
             </button>
@@ -167,9 +167,9 @@ export function Header({
               type="button"
               onClick={onOpenEnquiryDrawer}
               aria-label="Open enquiry list"
-              className="relative flex h-9 items-center gap-1.5 rounded-full bg-[#F6F7F8] px-3 text-xs font-medium text-[#161B20] transition-colors hover:bg-[#ECEFF2]"
+              className="relative flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.06] px-3 text-xs font-medium text-white transition-colors hover:bg-white/[0.12]"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4 text-[#27D0D8]" />
               <span className="hidden sm:inline">Enquiry</span>
               {enquiryCount > 0 && (
                 <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#2D74DA] px-1 text-[10px] font-semibold text-white">
@@ -182,7 +182,7 @@ export function Header({
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[#161B20] transition-colors hover:bg-[#F6F7F8] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/[0.08] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" />
@@ -201,18 +201,18 @@ export function Header({
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="overflow-hidden border-t border-[#161B20]/8 bg-[#F6F7F8]"
+              className="overflow-hidden border-t border-white/[0.08] bg-[#141619]"
             >
               <div className="mx-auto max-w-[1380px] px-4 py-3.5 sm:px-6 lg:px-10">
                 <div className="relative flex items-center">
-                  <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#5C6773]" />
+                  <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#A5A9AF]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search laptops, custom PCs, GPUs, CCTV cameras, routers..."
                     autoFocus
-                    className="w-full rounded-xl border border-[#161B20]/12 bg-white py-2.5 pl-10 pr-4 text-sm text-[#161B20] placeholder:text-[#5C6773] focus:border-[#2D74DA] focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.1] bg-[#1A1C1F] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-[#A5A9AF]/70 focus:border-[#27D0D8] focus:outline-none"
                   />
                 </div>
                 {searchQuery.trim().length > 0 && (
@@ -227,21 +227,21 @@ export function Header({
                             setSearchOpen(false);
                             setSearchQuery("");
                           }}
-                          className="flex items-center justify-between rounded-lg bg-white px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-[#ECEFF2]/60"
+                          className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-[#1A1C1F] px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-white/[0.06]"
                         >
                           <div>
-                            <p className="font-medium text-[#161B20]">
+                            <p className="font-medium text-white">
                               {product.name}
                             </p>
-                            <p className="text-xs text-[#5C6773]">
+                            <p className="text-xs text-[#A5A9AF]">
                               {product.categoryLabel}
                             </p>
                           </div>
-                          <ArrowUpRight className="h-4 w-4 text-[#5C6773]" />
+                          <ArrowUpRight className="h-4 w-4 text-[#A5A9AF]" />
                         </a>
                       ))
                     ) : (
-                      <p className="py-2 text-xs text-[#5C6773]">
+                      <p className="py-2 text-xs text-[#A5A9AF]">
                         No matching items found.{" "}
                         <button
                           type="button"
@@ -249,7 +249,7 @@ export function Header({
                             setSearchOpen(false);
                             onOpenQuoteModal(searchQuery);
                           }}
-                          className="font-medium text-[#2D74DA] underline"
+                          className="font-medium text-[#27D0D8] underline"
                         >
                           Request a custom quote for &ldquo;{searchQuery}&rdquo;
                         </button>
@@ -270,7 +270,7 @@ export function Header({
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-[#161B20]/8 bg-white lg:hidden"
+              className="overflow-hidden border-t border-white/[0.08] bg-[#121417] lg:hidden"
             >
               <div className="flex flex-col gap-1 px-4 py-4 sm:px-6">
                 {NAV_ITEMS.map((item) => (
@@ -278,18 +278,18 @@ export function Header({
                     key={item.label}
                     href={item.href}
                     onClick={() => handleNavClick(item.filterKey)}
-                    className="flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[#161B20] transition-colors hover:bg-[#F6F7F8]"
+                    className="flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white/90 transition-colors hover:bg-white/[0.06] hover:text-white"
                   >
                     <span>{item.label}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#5C6773]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#A5A9AF]" />
                   </a>
                 ))}
-                <div className="mt-3 flex gap-2 border-t border-[#161B20]/8 pt-3">
+                <div className="mt-3 flex gap-2 border-t border-white/[0.08] pt-3">
                   <a
                     href={BUSINESS_INFO.phoneHref}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#161B20]/15 py-2.5 text-xs font-medium text-[#161B20]"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/[0.15] py-2.5 text-xs font-medium text-white"
                   >
-                    <Phone className="h-3.5 w-3.5" />
+                    <Phone className="h-3.5 w-3.5 text-[#27D0D8]" />
                     Call Us
                   </a>
                   <button
@@ -298,7 +298,7 @@ export function Header({
                       setMobileOpen(false);
                       onOpenQuoteModal("General Enquiry");
                     }}
-                    className="flex-1 rounded-xl bg-[#161B20] py-2.5 text-xs font-medium text-white"
+                    className="flex-1 rounded-xl bg-white py-2.5 text-xs font-semibold text-[#101112]"
                   >
                     Request Quote
                   </button>
