@@ -43,7 +43,7 @@ export function ContactBannerSection({
     <section
       id="contact"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#20252A]"
+      className="relative w-full overflow-hidden bg-[#161B20]"
     >
       {/* Background Hardware Image */}
       <div className="absolute inset-0 opacity-65">
@@ -63,7 +63,7 @@ export function ContactBannerSection({
       {/* Content */}
       <div className="relative mx-auto max-w-[1380px] px-4 py-16 sm:px-6 sm:py-22 lg:px-10 lg:py-24">
         <div className="max-w-xl">
-            <span className="contact-banner-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#83BFC1]">
+            <span className="contact-banner-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#27D0D8]">
               Get in Touch
             </span>
 
@@ -80,7 +80,7 @@ export function ContactBannerSection({
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal("General Consultation")}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#20252A] transition-all hover:bg-[#4779DB] hover:text-white"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#161B20] transition-all hover:bg-[#2D74DA] hover:text-white"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -90,7 +90,7 @@ export function ContactBannerSection({
                 href={BUSINESS_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-[#83BFC1] hover:border-[#83BFC1] hover:text-[#161A1E]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-[#27D0D8] hover:border-[#27D0D8] hover:text-[#161A1E]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Us</span>

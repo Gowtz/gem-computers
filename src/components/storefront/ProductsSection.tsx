@@ -67,10 +67,10 @@ export function ProductsSection({
         {/* Header + Filter Pills */}
         <div className="products-heading flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#4779DB]">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#2D74DA]">
               Featured Hardware
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#20252A] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#161B20] sm:text-4xl">
               Popular Products
             </h2>
           </div>
@@ -91,8 +91,8 @@ export function ProductsSection({
                   onClick={() => onFilterChange(filter)}
                   className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
                     active
-                      ? "bg-[#20252A] text-white shadow-xs"
-                      : "bg-[#F5F5F3] text-[#68747C] hover:bg-[#EAEAE6] hover:text-[#20252A]"
+                      ? "bg-[#161B20] text-white shadow-xs"
+                      : "bg-[#F6F7F8] text-[#5C6773] hover:bg-[#ECEFF2] hover:text-[#161B20]"
                   }`}
                 >
                   {filter}
@@ -109,13 +109,13 @@ export function ProductsSection({
             return (
               <article
                 key={product.id}
-                className="product-card group flex flex-col overflow-hidden rounded-[20px] border border-[#20252A]/6 bg-[#F5F5F3] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md"
+                className="product-card group flex flex-col overflow-hidden rounded-[20px] border border-[#161B20]/6 bg-[#F6F7F8] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md"
               >
                 {/* Product Image Area */}
                 <button
                   type="button"
                   onClick={() => onViewDetails(product)}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAEAE6] focus:outline-none"
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECEFF2] focus:outline-none"
                 >
                   <Image
                     src={product.image}
@@ -125,7 +125,7 @@ export function ProductsSection({
                     loading="lazy"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-106"
                   />
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-medium text-[#68747C] shadow-2xs">
+                  <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-medium text-[#5C6773] shadow-2xs">
                     {product.availability}
                   </span>
                 </button>
@@ -133,24 +133,24 @@ export function ProductsSection({
                 {/* Product Details */}
                 <div className="flex flex-1 flex-col justify-between p-5 pt-3">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#68747C]">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#5C6773]">
                       {product.categoryLabel}
                     </p>
-                    <h3 className="mt-1 text-base font-semibold tracking-tight text-[#20252A]">
+                    <h3 className="mt-1 text-base font-semibold tracking-tight text-[#161B20]">
                       {product.name}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#68747C]">
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5C6773]">
                       {product.shortSpec}
                     </p>
                   </div>
 
-                  <div className="mt-4 border-t border-[#20252A]/8 pt-3.5">
+                  <div className="mt-4 border-t border-[#161B20]/8 pt-3.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-semibold text-[#20252A]">
+                      <span className="text-sm font-semibold text-[#161B20]">
                         {product.pricePlaceholder}
                       </span>
                       {product.originalPricePlaceholder && (
-                        <span className="text-[11px] text-[#68747C] line-through">
+                        <span className="text-[11px] text-[#5C6773] line-through">
                           {product.originalPricePlaceholder}
                         </span>
                       )}
@@ -160,7 +160,7 @@ export function ProductsSection({
                       <button
                         type="button"
                         onClick={() => onViewDetails(product)}
-                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#20252A]/14 bg-white py-2 text-xs font-medium text-[#20252A] transition-colors hover:border-[#20252A]/35"
+                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#161B20]/14 bg-white py-2 text-xs font-medium text-[#161B20] transition-colors hover:border-[#161B20]/35"
                       >
                         <span>View Details</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -171,13 +171,13 @@ export function ProductsSection({
                         onClick={() => onEnquireProduct(product)}
                         className={`inline-flex items-center justify-center gap-1 rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
                           isAdded
-                            ? "bg-[#83BFC1]/25 text-[#20252A]"
-                            : "bg-[#20252A] text-white hover:bg-[#4779DB]"
+                            ? "bg-[#27D0D8]/25 text-[#161B20]"
+                            : "bg-[#161B20] text-white hover:bg-[#2D74DA]"
                         }`}
                       >
                         {isAdded ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#4779DB]" />
+                            <Check className="h-3.5 w-3.5 text-[#2D74DA]" />
                             <span>Added</span>
                           </>
                         ) : (

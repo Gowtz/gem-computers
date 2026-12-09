@@ -135,7 +135,7 @@ export function BrandLogo({
           <span className="text-[#2D74DA]">GEM</span>
           <span
             className={
-              tone === "light" ? "text-white" : "text-[#20252A]"
+              tone === "light" ? "text-white" : "text-[#161B20]"
             }
           >
             COMPUTERS

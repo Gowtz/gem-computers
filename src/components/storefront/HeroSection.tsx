@@ -73,24 +73,24 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#F5F5F3] px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
+      className="relative w-full overflow-hidden bg-[#F6F7F8] px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
     >
       <div className="mx-auto max-w-[1380px]">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy */}
           <div className="lg:col-span-6 xl:col-span-5">
-            <span className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#20252A]/10 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#68747C]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4779DB]" />
+            <span className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#161B20]/10 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C6773]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2D74DA]" />
               Hardware · Builds · Security · Networks
             </span>
 
-            <h1 className="hero-stagger mt-6 text-4xl font-semibold tracking-[-0.03em] text-[#20252A] sm:text-5xl lg:text-[56px] lg:leading-[1.06]">
+            <h1 className="hero-stagger mt-6 text-4xl font-semibold tracking-[-0.03em] text-[#161B20] sm:text-5xl lg:text-[56px] lg:leading-[1.06]">
               Everything Tech.
               <br />
               All in One Place.
             </h1>
 
-            <p className="hero-stagger mt-5 max-w-md text-base leading-relaxed text-[#68747C] sm:text-[17px]">
+            <p className="hero-stagger mt-5 max-w-md text-base leading-relaxed text-[#5C6773] sm:text-[17px]">
               From powerful computers and custom PC builds to repairs, CCTV and
               networking solutions.
             </p>
@@ -98,7 +98,7 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
             <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#products"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#20252A] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#4779DB]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#161B20] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#2D74DA]"
               >
                 <span>Explore Our Collection</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -107,9 +107,9 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal("Hardware or Service Enquiry")}
-                className="inline-flex items-center gap-2 rounded-full border border-[#20252A]/15 bg-white px-5 py-3.5 text-sm font-medium text-[#20252A] transition-colors hover:border-[#20252A]/35"
+                className="inline-flex items-center gap-2 rounded-full border border-[#161B20]/15 bg-white px-5 py-3.5 text-sm font-medium text-[#161B20] transition-colors hover:border-[#161B20]/35"
               >
-                <MessageSquare className="h-4 w-4 text-[#4779DB]" />
+                <MessageSquare className="h-4 w-4 text-[#2D74DA]" />
                 <span>Request a Quote</span>
               </button>
             </div>
@@ -121,7 +121,7 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
               ref={visualWrapRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#EAEAE6] shadow-[0_20px_50px_rgba(32,37,42,0.12)]"
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#ECEFF2] shadow-[0_20px_50px_rgba(32,37,42,0.12)]"
             >
               <Image
                 ref={imgRef}

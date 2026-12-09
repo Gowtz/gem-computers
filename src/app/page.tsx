@@ -49,7 +49,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#20252A]">
+    <div className="min-h-screen w-full bg-white text-[#161B20]">
       <Header
         enquiryCount={enquiryItems.length}
         onOpenEnquiryDrawer={() => setEnquiryDrawerOpen(true)}
@@ -94,9 +94,9 @@ export default function HomePage() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Gem Computers"
-        className="fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full bg-[#20252A] px-4 py-3 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 md:hidden"
+        className="fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full bg-[#161B20] px-4 py-3 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 md:hidden"
       >
-        <MessageCircle className="h-4 w-4 text-[#83BFC1]" />
+        <MessageCircle className="h-4 w-4 text-[#27D0D8]" />
         <span>WhatsApp</span>
       </a>
 

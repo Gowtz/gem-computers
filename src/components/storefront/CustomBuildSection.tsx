@@ -63,13 +63,13 @@ export function CustomBuildSection({
     <section
       id="custom-builds"
       ref={sectionRef}
-      className="w-full overflow-hidden bg-[#20252A] px-4 py-14 text-white sm:px-6 sm:py-18 lg:px-10 lg:py-20"
+      className="w-full overflow-hidden bg-[#161B20] px-4 py-14 text-white sm:px-6 sm:py-18 lg:px-10 lg:py-20"
     >
       <div className="mx-auto max-w-[1380px]">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy & Editable Specs */}
           <div className="lg:col-span-6">
-            <span className="custom-build-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#83BFC1]">
+            <span className="custom-build-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#27D0D8]">
               <Cpu className="h-3.5 w-3.5" />
               Bespoke Systems
             </span>
@@ -90,7 +90,7 @@ export function CustomBuildSection({
                   key={spec.label}
                   className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
                 >
-                  <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#83BFC1]">
+                  <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#27D0D8]">
                     {spec.label}
                   </p>
                   <p className="mt-1 text-sm font-medium text-white/90">
@@ -104,7 +104,7 @@ export function CustomBuildSection({
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal("Custom PC Build Request")}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#4779DB] px-6 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#5c8be6]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#2D74DA] px-6 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#2563EB]"
               >
                 <span>Request a Custom Build</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

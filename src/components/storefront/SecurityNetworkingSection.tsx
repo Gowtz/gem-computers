@@ -48,14 +48,14 @@ export function SecurityNetworkingSection({
       <div className="mx-auto max-w-[1380px]">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#4779DB]">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#2D74DA]">
               Infrastructure & Security
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#20252A] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#161B20] sm:text-4xl">
               Stay Connected. Stay Protected.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#68747C]">
+          <p className="max-w-md text-sm leading-relaxed text-[#5C6773]">
             End-to-end surveillance and reliable wired or wireless networking
             for homes, offices, and commercial spaces.
           </p>
@@ -63,8 +63,8 @@ export function SecurityNetworkingSection({
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {/* Left: CCTV & Surveillance */}
-          <div className="secnet-card group overflow-hidden rounded-[22px] border border-[#20252A]/8 bg-[#F5F5F3]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAEAE6]">
+          <div className="secnet-card group overflow-hidden rounded-[22px] border border-[#161B20]/8 bg-[#F6F7F8]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ECEFF2]">
               <Image
                 src="/images/categories/cctv.webp"
                 alt="Professional CCTV cameras and surveillance installation"
@@ -75,21 +75,21 @@ export function SecurityNetworkingSection({
               />
             </div>
             <div className="p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#20252A]">
-                <Shield className="h-3.5 w-3.5 text-[#4779DB]" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#161B20]">
+                <Shield className="h-3.5 w-3.5 text-[#2D74DA]" />
                 <span>CCTV & Surveillance</span>
               </div>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#20252A]">
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#161B20]">
                 CCTV Cameras & Installation
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#68747C]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5C6773]">
                 HD & 4K IP cameras, NVR storage, clean concealed cabling, and
                 mobile viewing setup tailored for homes, retail, and offices.
               </p>
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal("CCTV & Surveillance Solution")}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#20252A] transition-colors hover:text-[#4779DB]"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#161B20] transition-colors hover:text-[#2D74DA]"
               >
                 <span>Learn More</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -98,8 +98,8 @@ export function SecurityNetworkingSection({
           </div>
 
           {/* Right: Networking & Connectivity */}
-          <div className="secnet-card group overflow-hidden rounded-[22px] border border-[#20252A]/8 bg-[#F5F5F3]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAEAE6]">
+          <div className="secnet-card group overflow-hidden rounded-[22px] border border-[#161B20]/8 bg-[#F6F7F8]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ECEFF2]">
               <Image
                 src="/images/categories/networking.webp"
                 alt="Routers, switches, and structured network installation"
@@ -110,21 +110,21 @@ export function SecurityNetworkingSection({
               />
             </div>
             <div className="p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#20252A]">
-                <Wifi className="h-3.5 w-3.5 text-[#4779DB]" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#161B20]">
+                <Wifi className="h-3.5 w-3.5 text-[#2D74DA]" />
                 <span>Networking & IT</span>
               </div>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#20252A]">
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#161B20]">
                 Routers, Switches & Wi-Fi Solutions
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#68747C]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5C6773]">
                 Multi-room Wi-Fi mesh, managed PoE switches, structured LAN
                 cabling, and ongoing office IT infrastructure maintenance.
               </p>
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal("Networking & Wi-Fi Solution")}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#20252A] transition-colors hover:text-[#4779DB]"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#161B20] transition-colors hover:text-[#2D74DA]"
               >
                 <span>Learn More</span>
                 <ArrowUpRight className="h-4 w-4" />

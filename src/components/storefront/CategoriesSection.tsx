@@ -54,7 +54,7 @@ function CategoryCard({
       style={{
         transition: "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className="category-card group relative block aspect-[16/11] w-full overflow-hidden rounded-[20px] bg-[#EAEAE6] text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4779DB]"
+      className="category-card group relative block aspect-[16/11] w-full overflow-hidden rounded-[20px] bg-[#ECEFF2] text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2D74DA]"
     >
       <div className="absolute inset-0 overflow-hidden">
         <Image
@@ -73,10 +73,10 @@ function CategoryCard({
       {/* Content Overlay */}
       <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-white/92 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-[#20252A]">
+          <span className="rounded-full bg-white/92 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-[#161B20]">
             {category.tag}
           </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/92 text-[#20252A] transition-colors duration-200 group-hover:bg-[#4779DB] group-hover:text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/92 text-[#161B20] transition-colors duration-200 group-hover:bg-[#2D74DA] group-hover:text-white">
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
@@ -88,7 +88,7 @@ function CategoryCard({
           <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white/80">
             {category.description}
           </p>
-          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#83BFC1]">
+          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#27D0D8]">
             Explore
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
@@ -155,14 +155,14 @@ export function CategoriesSection({
       <div className="mx-auto max-w-[1380px]">
         <div className="categories-heading flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#4779DB]">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#2D74DA]">
               Complete Solutions
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#20252A] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#161B20] sm:text-4xl">
               Explore Our Solutions
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#68747C]">
+          <p className="max-w-md text-sm leading-relaxed text-[#5C6773]">
             From everyday computing and custom-engineered workstations to
             surveillance, networking, and dependable repairs.
           </p>

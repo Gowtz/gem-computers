@@ -62,7 +62,7 @@ export function RepairPromoSection({
     <section
       id="repairs"
       ref={sectionRef}
-      className="w-full overflow-hidden bg-[#1E3A40] px-4 py-14 text-white sm:px-6 sm:py-18 lg:px-10 lg:py-20"
+      className="w-full overflow-hidden bg-[#16343B] px-4 py-14 text-white sm:px-6 sm:py-18 lg:px-10 lg:py-20"
     >
       <div className="mx-auto max-w-[1380px]">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -70,7 +70,7 @@ export function RepairPromoSection({
           <div className="relative lg:col-span-6">
             <div
               ref={imageRef}
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#14272B] shadow-lg"
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#0F2429] shadow-lg"
             >
               <Image
                 src="/images/banners/repair-promo.webp"
@@ -83,8 +83,8 @@ export function RepairPromoSection({
             </div>
 
             {/* Overlapping Service Badge */}
-            <div className="repair-panel mt-4 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-[#152B30]/95 px-4 py-3 backdrop-blur-md sm:absolute sm:-right-4 sm:bottom-6 sm:mt-0">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#83BFC1]/20 text-[#83BFC1]">
+            <div className="repair-panel mt-4 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-[#11292F]/95 px-4 py-3 backdrop-blur-md sm:absolute sm:-right-4 sm:bottom-6 sm:mt-0">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#27D0D8]/20 text-[#27D0D8]">
                 <Wrench className="h-4 w-4" />
               </span>
               <div>
@@ -100,7 +100,7 @@ export function RepairPromoSection({
 
           {/* Right Service Panel */}
           <div className="repair-panel lg:col-span-6 lg:pl-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#83BFC1]/35 bg-[#83BFC1]/12 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#83BFC1]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#27D0D8]/35 bg-[#27D0D8]/12 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#27D0D8]">
               Service & Care
             </span>
 
@@ -119,7 +119,7 @@ export function RepairPromoSection({
                   key={item}
                   className="flex items-start gap-2.5 text-sm text-white/85"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#83BFC1]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#27D0D8]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -129,7 +129,7 @@ export function RepairPromoSection({
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal("Book a Repair / Upgrade")}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#83BFC1] px-6 py-3.5 text-sm font-semibold text-[#16282C] transition-all hover:bg-white"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#27D0D8] px-6 py-3.5 text-sm font-semibold text-[#16282C] transition-all hover:bg-white"
               >
                 <span>Book a Repair</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
