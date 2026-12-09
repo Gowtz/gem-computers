@@ -18,7 +18,7 @@ Gem Computers provides end-to-end hardware and IT services under one roof:
 - **Framework:** Next.js (App Router), React, TypeScript
 - **Styling:** Tailwind CSS
 - **Scroll & Choreography:** GSAP + ScrollTrigger, Lenis (smooth scrolling)
-- **3D Engine:** Three.js, React Three Fiber (`@react-three/fiber`), `@react-three/drei`
+- **Hardware Visuals:** Layered SVG schematics, CSS perspective transforms, and scroll-drawn vector topologies
 - **UI Micro-interactions & Icons:** Framer Motion (UI-only), Lucide React
 
 ## Storyboard & Sections

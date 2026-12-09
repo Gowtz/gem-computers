@@ -16,18 +16,15 @@ This document defines the architectural, animation, 3D, and content rules for th
 - **Framer Motion Scope:** Reserve Framer Motion strictly for small, self-contained UI interactions (e.g., mobile navigation drawer, modal/quote sheet, button hover/tap states).
 - **Cleanup:** Always wrap GSAP setup inside `gsap.context()` within React `useEffect` / `useLayoutEffect` and revert it on unmount.
 
-## 3. 3D & React Three Fiber Guidelines
+## 3. Hardware Visuals & Performance Guidelines
 
-- **Realistic Hardware Craft:** Build recognizable, detailed hardware assemblies (PC case, motherboard, GPU, RAM modules, CPU cooler, laptop, CCTV camera, router, network switch) with PBR materials, metallic/graphite finishes, studio environment lighting, and realistic shadows.
-- **No Cheap Substitutes:** Do not use emojis or bare unstyled primitive boxes as substitutes for hardware models, and do not hotlink external 3D model URLs that may break. Keep all assets/geometries self-contained and local.
+- **Layered Hardware Schematics:** Build recognizable, detailed hardware assemblies (PC chassis, motherboard, GPU, RAM modules, CPU cooler, laptop, CCTV camera, router, network switch) using layered SVG schematics, CSS perspective transforms, and scroll-scrubbed vector line choreography—no 3D WebGL models or bare emoji placeholders.
 - **Performance First:**
-  - Dynamically import heavy 3D sections (`next/dynamic` with `ssr: false`).
-  - Avoid React state updates per frame (`setState` inside `useFrame`). Mutate Three.js refs directly from GSAP-driven progress objects.
-  - Dispose geometries, materials, and textures on unmount.
-  - Keep post-processing minimal and purposeful.
+  - Keep animations GPU-composited (`transform`, `opacity`, `clip-path`, SVG `stroke-dashoffset`).
+  - Avoid React state updates per frame; drive continuous scrub motion directly through GSAP ScrollTrigger.
 - **Responsive Adaptation:**
-  - Desktop: Full pinned 3D scenes and detailed component choreography.
-  - Tablet/Mobile: Scale down 3D complexity, prevent horizontal overflow, ensure pinned sections do not break touch scrolling, and keep Call / WhatsApp CTAs accessible.
+  - Desktop: Full pinned sections and detailed component choreography.
+  - Tablet/Mobile: Scale down pinning complexity, prevent horizontal overflow, ensure touch scrolling stays natural, and keep Call / WhatsApp CTAs accessible.
 
 ## 4. Visual System
 
@@ -47,3 +44,21 @@ Before considering any implementation complete:
 - `npm run build` succeeds cleanly.
 - All navigation links, `tel:` links, WhatsApp links, and quote/contact actions function properly.
 - ScrollTrigger pinned sections, scrubs, and reverse scrolling work without layout jumps or horizontal overflow.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
