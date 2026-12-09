@@ -3,7 +3,7 @@
 import React from "react";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS_INFO, NAV_ITEMS, ProductFilter } from "@/data/storefront";
-import { useLenis } from "@/hooks/useLenis";
+import { BrandLogo } from "@/components/storefront/BrandLogo";
 
 interface FooterProps {
   onSelectProductFilter: (filter: ProductFilter) => void;
@@ -14,13 +14,10 @@ export function Footer({
   onSelectProductFilter,
   onOpenQuoteModal,
 }: FooterProps) {
-  const { scrollTo } = useLenis();
-
-  const handleLink = (href: string, filterKey?: string) => {
+  const handleLink = (filterKey?: string) => {
     if (filterKey) {
       onSelectProductFilter(filterKey as ProductFilter);
     }
-    scrollTo(href, -88);
   };
 
   return (
@@ -29,14 +26,7 @@ export function Footer({
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#20252A] text-white">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#83BFC1]" />
-              </span>
-              <span className="text-lg font-semibold tracking-tight text-[#20252A]">
-                {BUSINESS_INFO.name}
-              </span>
-            </div>
+            <BrandLogo size="md" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#68747C]">
               {BUSINESS_INFO.description}
             </p>
@@ -63,13 +53,13 @@ export function Footer({
             <ul className="mt-4 space-y-2.5 text-sm text-[#68747C]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleLink(item.href, item.filterKey)}
+                  <a
+                    href={item.href}
+                    onClick={() => handleLink(item.filterKey)}
                     className="transition-colors hover:text-[#20252A]"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -82,49 +72,45 @@ export function Footer({
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#68747C]">
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleLink("#products", "Laptops")}
+                <a
+                  href="#products"
+                  onClick={() => handleLink("Laptops")}
                   className="transition-colors hover:text-[#20252A]"
                 >
                   Laptop Sales & Service
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleLink("#custom-builds")}
+                <a
+                  href="#custom-builds"
                   className="transition-colors hover:text-[#20252A]"
                 >
                   Custom Gaming & Studio PCs
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleLink("#repairs")}
+                <a
+                  href="#repairs"
                   className="transition-colors hover:text-[#20252A]"
                 >
                   Hardware Repairs & Upgrades
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleLink("#security-networking")}
+                <a
+                  href="#security-networking"
                   className="transition-colors hover:text-[#20252A]"
                 >
                   CCTV Cameras & Installation
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleLink("#security-networking")}
+                <a
+                  href="#security-networking"
                   className="transition-colors hover:text-[#20252A]"
                 >
                   Routers, Switches & Wi-Fi
-                </button>
+                </a>
               </li>
             </ul>
           </div>

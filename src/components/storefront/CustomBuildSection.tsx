@@ -63,10 +63,10 @@ export function CustomBuildSection({
     <section
       id="custom-builds"
       ref={sectionRef}
-      className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
+      className="w-full overflow-hidden bg-[#20252A] px-4 py-14 text-white sm:px-6 sm:py-18 lg:px-10 lg:py-20"
     >
-      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[24px] bg-[#20252A] text-white lg:rounded-[28px]">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+      <div className="mx-auto max-w-[1380px]">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy & Editable Specs */}
           <div className="lg:col-span-6">
             <span className="custom-build-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#83BFC1]">

@@ -43,27 +43,26 @@ export function ContactBannerSection({
     <section
       id="contact"
       ref={sectionRef}
-      className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
+      className="relative w-full overflow-hidden bg-[#20252A]"
     >
-      <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-[24px] bg-[#20252A] lg:rounded-[28px]">
-        {/* Background Hardware Image */}
-        <div className="absolute inset-0 opacity-65">
-          <Image
-            src="/images/banners/contact-banner.webp"
-            alt="Gem Computers modern workstation and hardware studio"
-            fill
-            sizes="100vw"
-            loading="lazy"
-            className="object-cover"
-          />
-        </div>
+      {/* Background Hardware Image */}
+      <div className="absolute inset-0 opacity-65">
+        <Image
+          src="/images/banners/contact-banner.webp"
+          alt="Gem Computers modern workstation and hardware studio"
+          fill
+          sizes="100vw"
+          loading="lazy"
+          className="object-cover"
+        />
+      </div>
 
-        {/* Contrast Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#161A1E]/95 via-[#161A1E]/78 to-[#161A1E]/35" />
+      {/* Contrast Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#161A1E]/95 via-[#161A1E]/78 to-[#161A1E]/35" />
 
-        {/* Content */}
-        <div className="relative px-6 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
-          <div className="max-w-xl">
+      {/* Content */}
+      <div className="relative mx-auto max-w-[1380px] px-4 py-16 sm:px-6 sm:py-22 lg:px-10 lg:py-24">
+        <div className="max-w-xl">
             <span className="contact-banner-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#83BFC1]">
               Get in Touch
             </span>
@@ -96,7 +95,6 @@ export function ContactBannerSection({
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Us</span>
               </a>
-            </div>
           </div>
         </div>
       </div>

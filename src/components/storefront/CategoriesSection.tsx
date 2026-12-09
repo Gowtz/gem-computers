@@ -6,7 +6,6 @@ import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES, CategoryItem, ProductFilter } from "@/data/storefront";
 import { ensureGsapRegistered, gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useLenis } from "@/hooks/useLenis";
 
 interface CategoriesSectionProps {
   onSelectCategoryFilter: (filter: ProductFilter) => void;
@@ -19,11 +18,11 @@ function CategoryCard({
   category: CategoryItem;
   onClick: () => void;
 }) {
-  const cardRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLAnchorElement>(null);
   const rafRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (reducedMotion || !cardRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -46,9 +45,9 @@ function CategoryCard({
   };
 
   return (
-    <button
+    <a
       ref={cardRef}
-      type="button"
+      href={category.href}
       onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -95,7 +94,7 @@ function CategoryCard({
           </span>
         </div>
       </div>
-    </button>
+    </a>
   );
 }
 
@@ -104,7 +103,6 @@ export function CategoriesSection({
 }: CategoriesSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  const { scrollTo } = useLenis();
 
   useEffect(() => {
     ensureGsapRegistered();
@@ -112,27 +110,28 @@ export function CategoriesSection({
 
     const ctx = gsap.context(() => {
       gsap.from(".categories-heading", {
-        y: 20,
+        y: 16,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.5,
         ease: "power3.out",
+        clearProps: "all",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 85%",
+          start: "top 95%",
           once: true,
         },
       });
 
       gsap.from(".category-card", {
-        y: 28,
+        y: 20,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.08,
+        duration: 0.5,
+        stagger: 0.05,
         ease: "power3.out",
-        clearProps: "transform",
+        clearProps: "all",
         scrollTrigger: {
           trigger: ".categories-grid",
-          start: "top 85%",
+          start: "top 95%",
           once: true,
         },
       });
@@ -145,7 +144,6 @@ export function CategoriesSection({
     if (cat.filterKey) {
       onSelectCategoryFilter(cat.filterKey as ProductFilter);
     }
-    scrollTo(cat.href, -88);
   };
 
   return (

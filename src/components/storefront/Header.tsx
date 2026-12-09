@@ -17,7 +17,7 @@ import {
   NAV_ITEMS,
   ProductFilter,
 } from "@/data/storefront";
-import { useLenis } from "@/hooks/useLenis";
+import { BrandLogo } from "@/components/storefront/BrandLogo";
 
 interface HeaderProps {
   enquiryCount: number;
@@ -32,7 +32,6 @@ export function Header({
   onOpenQuoteModal,
   onSelectProductFilter,
 }: HeaderProps) {
-  const { scrollTo } = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -60,13 +59,12 @@ export function Header({
     ).slice(0, 5);
   }, [searchQuery]);
 
-  const handleNavClick = (href: string, filterKey?: string) => {
+  const handleNavClick = (filterKey?: string) => {
     if (filterKey) {
       onSelectProductFilter(filterKey as ProductFilter);
     }
     setMobileOpen(false);
     setSearchOpen(false);
-    scrollTo(href, -88);
   };
 
   return (
@@ -107,18 +105,13 @@ export function Header({
       >
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* Logo */}
-          <button
-            type="button"
-            onClick={() => scrollTo("#hero", 0)}
-            className="flex items-center gap-2.5 text-left group shrink-0"
+          <a
+            href="#hero"
+            aria-label="Gem Computers Home"
+            className="flex items-center text-left transition-opacity hover:opacity-90 shrink-0"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#20252A] text-white transition-transform duration-300 group-hover:scale-105">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#83BFC1]" />
-            </span>
-            <span className="text-[17px] font-semibold tracking-tight text-[#20252A]">
-              {BUSINESS_INFO.name}
-            </span>
-          </button>
+            <BrandLogo size="md" />
+          </a>
 
           {/* Desktop Navigation */}
           <nav
@@ -127,11 +120,11 @@ export function Header({
             onMouseLeave={() => setHoveredNav(null)}
           >
             {NAV_ITEMS.map((item) => (
-              <button
+              <a
                 key={item.label}
-                type="button"
+                href={item.href}
                 onMouseEnter={() => setHoveredNav(item.label)}
-                onClick={() => handleNavClick(item.href, item.filterKey)}
+                onClick={() => handleNavClick(item.filterKey)}
                 className="relative px-3.5 py-2 text-[13.5px] font-medium text-[#20252A]/85 transition-colors hover:text-[#20252A]"
               >
                 {hoveredNav === item.label && (
@@ -142,7 +135,7 @@ export function Header({
                   />
                 )}
                 {item.label}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -226,14 +219,13 @@ export function Header({
                   <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                     {searchResults.length > 0 ? (
                       searchResults.map((product) => (
-                        <button
+                        <a
                           key={product.id}
-                          type="button"
+                          href="#products"
                           onClick={() => {
                             onSelectProductFilter(product.category);
                             setSearchOpen(false);
                             setSearchQuery("");
-                            scrollTo("#products", -88);
                           }}
                           className="flex items-center justify-between rounded-lg bg-white px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-[#EAEAE6]/60"
                         >
@@ -246,7 +238,7 @@ export function Header({
                             </p>
                           </div>
                           <ArrowUpRight className="h-4 w-4 text-[#68747C]" />
-                        </button>
+                        </a>
                       ))
                     ) : (
                       <p className="py-2 text-xs text-[#68747C]">
@@ -282,15 +274,15 @@ export function Header({
             >
               <div className="flex flex-col gap-1 px-4 py-4 sm:px-6">
                 {NAV_ITEMS.map((item) => (
-                  <button
+                  <a
                     key={item.label}
-                    type="button"
-                    onClick={() => handleNavClick(item.href, item.filterKey)}
+                    href={item.href}
+                    onClick={() => handleNavClick(item.filterKey)}
                     className="flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[#20252A] transition-colors hover:bg-[#F5F5F3]"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="h-4 w-4 text-[#68747C]" />
-                  </button>
+                  </a>
                 ))}
                 <div className="mt-3 flex gap-2 border-t border-[#20252A]/8 pt-3">
                   <a

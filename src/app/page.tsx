@@ -12,11 +12,11 @@ import { CustomBuildSection } from "@/components/storefront/CustomBuildSection";
 import { SecurityNetworkingSection } from "@/components/storefront/SecurityNetworkingSection";
 import { WhyChooseUsSection } from "@/components/storefront/WhyChooseUsSection";
 import { ContactBannerSection } from "@/components/storefront/ContactBannerSection";
+import { StoreMapSection } from "@/components/storefront/StoreMapSection";
 import { Footer } from "@/components/storefront/Footer";
 import {
   EnquiryDrawer,
   ProductDetailModal,
-  QuoteModal,
 } from "@/components/storefront/StorefrontModals";
 
 export default function HomePage() {
@@ -26,12 +26,12 @@ export default function HomePage() {
   );
   const [enquiryItems, setEnquiryItems] = useState<ProductItem[]>([]);
   const [enquiryDrawerOpen, setEnquiryDrawerOpen] = useState(false);
-  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
-  const [quoteSubject, setQuoteSubject] = useState("General Enquiry");
 
   const handleOpenQuoteModal = (subject = "General Enquiry") => {
-    setQuoteSubject(subject);
-    setQuoteModalOpen(true);
+    const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+      `Hello Gem Computers, I would like to enquire about: ${subject}`
+    )}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleToggleEnquiryProduct = (product: ProductItem) => {
@@ -79,6 +79,8 @@ export default function HomePage() {
         <WhyChooseUsSection />
 
         <ContactBannerSection onOpenQuoteModal={handleOpenQuoteModal} />
+
+        <StoreMapSection />
       </main>
 
       <Footer
@@ -115,13 +117,6 @@ export default function HomePage() {
         items={enquiryItems}
         onClose={() => setEnquiryDrawerOpen(false)}
         onRemoveItem={handleRemoveEnquiryItem}
-        onProceedToQuote={handleOpenQuoteModal}
-      />
-
-      <QuoteModal
-        open={quoteModalOpen}
-        initialSubject={quoteSubject}
-        onClose={() => setQuoteModalOpen(false)}
       />
     </div>
   );

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ArrowRight, MessageSquare } from "lucide-react";
 import { ensureGsapRegistered, gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useLenis } from "@/hooks/useLenis";
 
 interface HeroSectionProps {
   onOpenQuoteModal: (subject?: string) => void;
@@ -17,7 +16,6 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const rafRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
-  const { scrollTo } = useLenis();
 
   useEffect(() => {
     ensureGsapRegistered();
@@ -75,9 +73,9 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative overflow-hidden px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-10 lg:pt-10 lg:pb-16"
+      className="relative w-full overflow-hidden bg-[#F5F5F3] px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
     >
-      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[24px] bg-[#F5F5F3] px-6 py-10 sm:px-10 sm:py-14 lg:rounded-[28px] lg:px-14 lg:py-14">
+      <div className="mx-auto max-w-[1380px]">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Copy */}
           <div className="lg:col-span-6 xl:col-span-5">
@@ -98,14 +96,13 @@ export function HeroSection({ onOpenQuoteModal }: HeroSectionProps) {
             </p>
 
             <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => scrollTo("#products", -88)}
+              <a
+                href="#products"
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#20252A] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#4779DB]"
               >
                 <span>Explore Our Collection</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </button>
+              </a>
 
               <button
                 type="button"

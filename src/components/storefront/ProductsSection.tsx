@@ -41,27 +41,14 @@ export function ProductsSection({
 
     const ctx = gsap.context(() => {
       gsap.from(".products-heading", {
-        y: 20,
+        y: 16,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.5,
         ease: "power3.out",
+        clearProps: "all",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 82%",
-          once: true,
-        },
-      });
-
-      gsap.from(".product-card", {
-        y: 28,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".products-grid",
-          start: "top 84%",
+          start: "top 95%",
           once: true,
         },
       });
@@ -128,7 +115,7 @@ export function ProductsSection({
                 <button
                   type="button"
                   onClick={() => onViewDetails(product)}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F5F3] p-5 focus:outline-none"
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAEAE6] focus:outline-none"
                 >
                   <Image
                     src={product.image}
@@ -136,7 +123,7 @@ export function ProductsSection({
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     loading="lazy"
-                    className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-106"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-106"
                   />
                   <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-medium text-[#68747C] shadow-2xs">
                     {product.availability}

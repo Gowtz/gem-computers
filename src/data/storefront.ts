@@ -14,16 +14,25 @@ export const BUSINESS_INFO = {
     "Your single destination for laptops, desktop hardware, custom PC builds, precision repairs, CCTV surveillance, and enterprise networking.",
   announcement:
     "Complete IT, Hardware, CCTV & Networking Solutions — Custom Builds & Expert Support",
-  // Replace with actual phone number (E.164 format for tel: link)
-  phoneDisplay: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  // Replace with actual WhatsApp number (digits only with country code)
-  whatsappNumber: "919876543210",
+  // Phone & WhatsApp contact details
+  phoneDisplay: "+91 63646 98297",
+  phoneHref: "tel:+916364698297",
+  whatsappNumber: "916364698297",
   whatsappHref:
-    "https://wa.me/919876543210?text=Hello%20Gem%20Computers%2C%20I%20would%20like%20to%20enquire%20about%20your%20hardware%20or%20IT%20services.",
+    "https://wa.me/916364698297?text=Hello%20Gem%20Computers%2C%20I%20would%20like%20to%20enquire%20about%20your%20hardware%20or%20IT%20services.",
   email: "contact@gemcomputers.example",
-  address: "123 Tech Arcade, Main Road, City Center",
-  googleMapsUrl: "https://maps.google.com/?q=Gem+Computers",
+  address: "GEM COMPUTERS, Bengaluru (Click to view on Google Maps)",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=12.9689203,77.5623952",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0458134881424!2d77.5623952!3d12.968920299999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1700032de431%3A0x8d2bb941a0cb4937!2sGEM%20COMPUTERS!5e0!3m2!1sen!2sin!4v1796833113365!5m2!1sen!2sin",
+  // Replace ratingScore / reviewCount with your live Google Business Profile figures
+  googleRating: {
+    label: "Google Customer Reviews",
+    ratingScore: "", // e.g. "4.9"
+    reviewCount: "", // e.g. "120+ Reviews"
+    ctaLabel: "View Rating & Reviews on Google",
+  },
   hours: [
     { days: "Mon – Sat", time: "9:30 AM – 8:00 PM" },
     { days: "Sunday", time: "By Appointment" },

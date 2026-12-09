@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
   MessageCircle,
-  Phone,
   Plus,
-  Send,
   Trash2,
   X,
 } from "lucide-react";
@@ -157,7 +155,6 @@ interface EnquiryDrawerProps {
   items: ProductItem[];
   onClose: () => void;
   onRemoveItem: (id: string) => void;
-  onProceedToQuote: (subject: string) => void;
 }
 
 export function EnquiryDrawer({
@@ -165,7 +162,6 @@ export function EnquiryDrawer({
   items,
   onClose,
   onRemoveItem,
-  onProceedToQuote,
 }: EnquiryDrawerProps) {
   const summarySubject =
     items.length > 0
@@ -259,212 +255,25 @@ export function EnquiryDrawer({
             </div>
 
             <div className="border-t border-[#20252A]/8 bg-[#F7F7F5] p-6">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onProceedToQuote(summarySubject);
-                }}
-                className="w-full rounded-full bg-[#20252A] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#4779DB]"
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello Gem Computers, I would like to enquire about: ${summarySubject}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#20252A] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#4779DB]"
               >
-                Request Quote for {items.length > 0 ? `${items.length} Item(s)` : "Project"}
-              </button>
+                <MessageCircle className="h-4 w-4" />
+                <span>
+                  Enquire via WhatsApp{" "}
+                  {items.length > 0 ? `(${items.length} Item(s))` : ""}
+                </span>
+              </a>
             </div>
           </motion.aside>
         </motion.div>
       )}
     </AnimatePresence>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Quote / Contact Modal                                                      */
-/* -------------------------------------------------------------------------- */
-
-interface QuoteModalProps {
-  open: boolean;
-  initialSubject: string;
-  onClose: () => void;
-}
-
-export function QuoteModal({ open, initialSubject, onClose }: QuoteModalProps) {
-  return (
-    <AnimatePresence>
-      {open && (
-        <QuoteModalContent
-          key={`${open}-${initialSubject}`}
-          initialSubject={initialSubject}
-          onClose={onClose}
-        />
-      )}
-    </AnimatePresence>
-  );
-}
-
-function QuoteModalContent({
-  initialSubject,
-  onClose,
-}: {
-  initialSubject: string;
-  onClose: () => void;
-}) {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [subject, setSubject] = useState(initialSubject);
-  const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  const whatsappText = encodeURIComponent(
-    `Hello Gem Computers,\nName: ${name || "Customer"}\nPhone: ${
-      phone || "Not provided"
-    }\nTopic: ${subject}\nDetails: ${notes || "Requesting assistance"}`
-  );
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#20252A]/50 p-4 backdrop-blur-xs"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 12 }}
-        transition={{ duration: 0.22 }}
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-[24px] bg-white p-6 shadow-2xl sm:p-8"
-      >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close contact modal"
-              className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F3] text-[#20252A] hover:bg-[#EAEAE6]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#4779DB]">
-              {BUSINESS_INFO.name}
-            </p>
-            <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#20252A]">
-              Request a Quote or Support
-            </h3>
-            <p className="mt-1 text-xs text-[#68747C]">
-              Share what you need and our team will respond with availability and
-              recommendations.
-            </p>
-
-            {submitted ? (
-              <div className="mt-6 rounded-2xl bg-[#F5F5F3] p-6 text-center">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#83BFC1]/25 text-[#20252A]">
-                  <Check className="h-5 w-5 text-[#4779DB]" />
-                </div>
-                <h4 className="mt-3 text-base font-semibold text-[#20252A]">
-                  Enquiry Prepared
-                </h4>
-                <p className="mt-1 text-xs text-[#68747C]">
-                  Send it directly via WhatsApp for the fastest response, or call
-                  us at {BUSINESS_INFO.phoneDisplay}.
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-                  <a
-                    href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${whatsappText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#20252A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#4779DB]"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Send on WhatsApp</span>
-                  </a>
-                  <a
-                    href={BUSINESS_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#20252A]/15 bg-white px-5 py-2.5 text-xs font-medium text-[#20252A]"
-                  >
-                    <Phone className="h-4 w-4" />
-                    <span>Call Store</span>
-                  </a>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
-                <div>
-                  <label className="block text-xs font-medium text-[#20252A]">
-                    Topic / Service
-                  </label>
-                  <input
-                    type="text"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    required
-                    className="mt-1 w-full rounded-xl border border-[#20252A]/12 bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#20252A] focus:border-[#4779DB] focus:bg-white focus:outline-none"
-                  />
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-medium text-[#20252A]">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Full name"
-                      required
-                      className="mt-1 w-full rounded-xl border border-[#20252A]/12 bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#20252A] focus:border-[#4779DB] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-[#20252A]">
-                      Phone / WhatsApp
-                    </label>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 ..."
-                      required
-                      className="mt-1 w-full rounded-xl border border-[#20252A]/12 bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#20252A] focus:border-[#4779DB] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#20252A]">
-                    Requirements
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Tell us about the laptop, custom PC specs, repair issue, CCTV cameras, or Wi-Fi coverage..."
-                    className="mt-1 w-full rounded-xl border border-[#20252A]/12 bg-[#F7F7F5] px-3.5 py-2.5 text-sm text-[#20252A] focus:border-[#4779DB] focus:bg-white focus:outline-none"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-3 pt-2">
-                  <a
-                    href={BUSINESS_INFO.phoneHref}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#68747C] hover:text-[#20252A]"
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                    <span>{BUSINESS_INFO.phoneDisplay}</span>
-                  </a>
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#20252A] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#4779DB]"
-                  >
-                    <Send className="h-3.5 w-3.5" />
-                    <span>Continue</span>
-                  </button>
-                </div>
-              </form>
-            )}
-          </motion.div>
-        </motion.div>
   );
 }
