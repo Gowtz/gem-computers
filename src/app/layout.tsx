@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { LenisProvider } from "@/hooks/useLenis";
 import { BUSINESS_INFO } from "@/data/storefront";
@@ -102,6 +104,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LenisProvider>{children}</LenisProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
