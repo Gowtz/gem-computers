@@ -39,7 +39,7 @@ export function ProductDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl overflow-hidden rounded-[28px] bg-white shadow-[0_24px_64px_rgba(0,0,0,0.2)]"
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_64px_rgba(0,0,0,0.2)]"
           >
             <button
               type="button"

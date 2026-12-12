@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS_INFO, NAV_ITEMS, ProductFilter } from "@/data/storefront";
 import { BrandLogo } from "@/components/storefront/BrandLogo";
 
@@ -148,15 +148,6 @@ export function Footer({
                   className="transition-colors hover:text-[#0A0A0C]"
                 >
                   WhatsApp Support
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#0071E3]" />
-                <a
-                  href={`mailto:${BUSINESS_INFO.email}`}
-                  className="transition-colors hover:text-[#0A0A0C]"
-                >
-                  {BUSINESS_INFO.email}
                 </a>
               </li>
             </ul>

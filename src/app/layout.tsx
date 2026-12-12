@@ -98,7 +98,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-white text-[#0A0A0C] antialiased selection:bg-[#0071E3]/15 selection:text-[#0A0A0C]">
+      <body className="min-h-screen bg-white text-[#0A0A0C] antialiased selection:bg-[#0A0A0C] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

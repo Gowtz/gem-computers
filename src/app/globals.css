@@ -68,6 +68,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background-color: #0a0a0c;
+  color: #ffffff;
+}
+
+#custom-builds ::selection {
+  background-color: #ffffff;
+  color: #0a0a0c;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }

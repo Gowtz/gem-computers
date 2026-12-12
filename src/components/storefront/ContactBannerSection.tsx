@@ -9,58 +9,90 @@ interface ContactBannerSectionProps {
   onOpenQuoteModal: (subject?: string) => void;
 }
 
+const LINEUP_ITEMS = [
+  {
+    src: "/images/lineup/cctv.png",
+    alt: "4K PoE CCTV Camera",
+    size: "h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24",
+  },
+  {
+    src: "/images/lineup/keyboard.png",
+    alt: "75% Aluminum Mechanical Keyboard",
+    size: "h-16 w-28 sm:h-20 sm:w-36 lg:h-24 lg:w-44",
+  },
+  {
+    src: "/images/lineup/laptop.png",
+    alt: "Executive Aluminum Laptop",
+    size: "h-44 w-52 sm:h-60 sm:w-72 lg:h-72 lg:w-80",
+  },
+  {
+    src: "/images/lineup/monitor.png",
+    alt: "27-inch 4K IPS Studio Monitor",
+    size: "h-32 w-40 sm:h-44 sm:w-52 lg:h-52 lg:w-64",
+  },
+  {
+    src: "/images/hero-pc.png",
+    alt: "Custom Desktop Workstation PC",
+    size: "h-24 w-24 sm:h-32 sm:w-32 lg:h-40 lg:w-40",
+  },
+];
+
 export function ContactBannerSection({
   onOpenQuoteModal,
 }: ContactBannerSectionProps) {
   return (
-    <section id="contact" className="bg-white pt-20 pb-10 sm:pt-28 sm:pb-12">
+    <section id="contact" className="bg-white py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
-        <div className="relative overflow-hidden rounded-[32px] bg-[#0A0A0C] p-10 text-white shadow-[0_2.8px_2.2px_rgba(0,0,0,0.034),0_12.5px_10px_rgba(0,0,0,0.06),0_41.8px_33.4px_rgba(0,0,0,0.09)] sm:p-16 lg:p-20">
-          <div className="absolute inset-0 opacity-45">
-            <Image
-              src="/images/banners/contact-banner.webp"
-              alt="Gem Computers modern workstation and hardware studio"
-              fill
-              sizes="100vw"
-              loading="lazy"
-              className="object-cover"
-            />
+        {/* Centered Flighty-Style Closing CTA */}
+        <div className="mx-auto max-w-xl text-center">
+          <h2 className="text-3xl font-semibold tracking-[-0.035em] text-[#0A0A0C] sm:text-5xl">
+            Let&apos;s get your tech sorted.
+          </h2>
+
+          <p className="mt-4 text-sm leading-relaxed text-[#6E6E73] sm:text-base">
+            We&apos;ll handle the hardware, custom builds, repairs, and setup.
+            Visit our Bengaluru storefront or message us directly.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenQuoteModal("General Consultation")}
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0A0A0C] px-6 py-3 text-xs font-semibold text-white transition-all active:scale-97 hover:bg-[#222226] sm:text-sm"
+            >
+              <span>Get in Touch</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </button>
+
+            <a
+              href={BUSINESS_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-6 py-3 text-xs font-semibold text-[#0A0A0C] transition-colors hover:bg-[#ECECEF] sm:text-sm"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-[#08A85B]" />
+              <span>WhatsApp</span>
+            </a>
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0C] via-[#0A0A0C]/85 to-[#0A0A0C]/40" />
+        </div>
 
-          <div className="relative max-w-xl">
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:leading-[1.08]">
-              Let&apos;s Get Your
-              <br />
-              Tech Sorted.
-            </h2>
-
-            <p className="mt-4 max-w-[42ch] text-base leading-relaxed text-white/75 sm:text-lg">
-              Looking for a new computer, a repair, or a complete networking
-              solution? Talk directly with our team.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => onOpenQuoteModal("General Consultation")}
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0A0A0C] transition-all active:scale-97 hover:bg-[#F5F5F7]"
-              >
-                <span>Contact Us</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </button>
-
-              <a
-                href={BUSINESS_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white/12 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
-              >
-                <MessageCircle className="h-4 w-4 text-[#08A85B]" />
-                <span>WhatsApp</span>
-              </a>
+        {/* Centered Isolated PNG Hardware Lineup */}
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-4 sm:mt-20 sm:flex-nowrap sm:gap-5 lg:gap-7">
+          {LINEUP_ITEMS.map((item) => (
+            <div
+              key={item.alt}
+              className={`relative shrink-0 transition-transform duration-300 hover:-translate-y-1.5 ${item.size}`}
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 640px) 180px, 280px"
+                loading="lazy"
+                className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.14)]"
+              />
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
