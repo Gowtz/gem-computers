@@ -49,7 +49,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#161B20]">
+    <div className="min-h-screen w-full bg-white text-[#0A0A0C]">
       <Header
         enquiryCount={enquiryItems.length}
         onOpenEnquiryDrawer={() => setEnquiryDrawerOpen(true)}
@@ -88,15 +88,15 @@ export default function HomePage() {
         onOpenQuoteModal={handleOpenQuoteModal}
       />
 
-      {/* Mobile Sticky WhatsApp / Contact Pill */}
+      {/* Mobile Sticky WhatsApp Pill */}
       <a
         href={BUSINESS_INFO.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Gem Computers"
-        className="fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full bg-[#161B20] px-4 py-3 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 md:hidden"
+        className="fixed right-5 bottom-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#0A0A0C] px-5 py-3 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-transform active:scale-95 md:hidden"
       >
-        <MessageCircle className="h-4 w-4 text-[#27D0D8]" />
+        <MessageCircle className="h-4 w-4 text-[#08A85B]" />
         <span>WhatsApp</span>
       </a>
 

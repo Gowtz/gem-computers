@@ -1,180 +1,69 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { CATEGORIES, CategoryItem, ProductFilter } from "@/data/storefront";
-import { ensureGsapRegistered, gsap } from "@/lib/gsap";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { CATEGORIES, ProductFilter } from "@/data/storefront";
 
 interface CategoriesSectionProps {
   onSelectCategoryFilter: (filter: ProductFilter) => void;
 }
 
-function CategoryCard({
-  category,
-  onClick,
-}: {
-  category: CategoryItem;
-  onClick: () => void;
-}) {
-  const cardRef = useRef<HTMLAnchorElement>(null);
-  const rafRef = useRef<number | null>(null);
-  const reducedMotion = useReducedMotion();
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (reducedMotion || !cardRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    const rx = -y * 3.5;
-    const ry = x * 3.5;
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(() => {
-      if (cardRef.current) {
-        cardRef.current.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      }
-    });
-  };
-
-  const handleMouseLeave = () => {
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    if (cardRef.current) {
-      cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-    }
-  };
-
-  return (
-    <a
-      ref={cardRef}
-      href={category.href}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transition: "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className="category-card group relative block aspect-[16/11] w-full overflow-hidden rounded-[20px] bg-[#ECEFF2] text-left shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2D74DA]"
-    >
-      <div className="absolute inset-0 overflow-hidden">
-        <Image
-          src={category.image}
-          alt={category.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          loading="lazy"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      </div>
-
-      {/* Editorial Dark Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#161A1E]/85 via-[#161A1E]/28 to-transparent" />
-
-      {/* Content Overlay */}
-      <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
-        <div className="flex items-center justify-between">
-          <span className="rounded-full bg-white/92 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-[#161B20]">
-            {category.tag}
-          </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/92 text-[#161B20] transition-colors duration-200 group-hover:bg-[#2D74DA] group-hover:text-white">
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
-        </div>
-
-        <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-          <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            {category.title}
-          </h3>
-          <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white/80">
-            {category.description}
-          </p>
-          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#27D0D8]">
-            Explore
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        </div>
-      </div>
-    </a>
-  );
-}
-
 export function CategoriesSection({
   onSelectCategoryFilter,
 }: CategoriesSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    ensureGsapRegistered();
-    if (reducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".categories-heading", {
-        y: 16,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power3.out",
-        clearProps: "all",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 95%",
-          once: true,
-        },
-      });
-
-      gsap.from(".category-card", {
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: "power3.out",
-        clearProps: "all",
-        scrollTrigger: {
-          trigger: ".categories-grid",
-          start: "top 95%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  const handleCategoryClick = (cat: CategoryItem) => {
-    if (cat.filterKey) {
-      onSelectCategoryFilter(cat.filterKey as ProductFilter);
-    }
-  };
-
   return (
-    <section
-      id="categories"
-      ref={sectionRef}
-      className="px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20"
-    >
-      <div className="mx-auto max-w-[1380px]">
-        <div className="categories-heading flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#2D74DA]">
-              Complete Solutions
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-[#161B20] sm:text-4xl">
-              Explore Our Solutions
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#5C6773]">
-            From everyday computing and custom-engineered workstations to
-            surveillance, networking, and dependable repairs.
+    <section id="categories" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
+        {/* Spacious Editorial Header */}
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0C] sm:text-5xl">
+            Everything we do,
+            <br />
+            designed to work together.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+            From everyday laptops and bespoke workstations to precision repairs
+            and surveillance.
           </p>
         </div>
 
-        <div className="categories-grid mt-8 grid gap-5 md:grid-cols-2 lg:gap-6">
+        {/* Clean, Uncluttered Category Grid */}
+        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {CATEGORIES.map((category) => (
-            <CategoryCard
+            <a
               key={category.id}
-              category={category}
-              onClick={() => handleCategoryClick(category)}
-            />
+              href={category.href}
+              onClick={() => {
+                if (category.filterKey) {
+                  onSelectCategoryFilter(category.filterKey as ProductFilter);
+                }
+              }}
+              className="group block focus:outline-none"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-[0px_0px_0px_1px_rgba(0,0,0,0.04)]">
+                <Image
+                  src={category.image}
+                  alt={category.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="mt-5 flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight text-[#0A0A0C] transition-colors group-hover:text-[#0071E3]">
+                    {category.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#6E6E73]">
+                    {category.description}
+                  </p>
+                </div>
+                <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#9A9AA0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0071E3]" />
+              </div>
+            </a>
           ))}
         </div>
       </div>

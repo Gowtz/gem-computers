@@ -3,13 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Check,
-  MessageCircle,
-  Plus,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Check, MessageCircle, Plus, Trash2, X } from "lucide-react";
 import { BUSINESS_INFO, ProductItem } from "@/data/storefront";
 
 /* -------------------------------------------------------------------------- */
@@ -36,7 +30,7 @@ export function ProductDetailModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161B20]/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -45,19 +39,19 @@ export function ProductDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl overflow-hidden rounded-[24px] bg-white shadow-2xl"
+            className="relative w-full max-w-2xl overflow-hidden rounded-[28px] bg-white shadow-[0_24px_64px_rgba(0,0,0,0.2)]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F7F8] text-[#161B20] transition-colors hover:bg-[#ECEFF2]"
+              className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F7] text-[#0A0A0C] transition-colors hover:bg-[#ECECEF]"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="grid sm:grid-cols-2">
-              <div className="relative aspect-square bg-[#F6F7F8] p-6">
+              <div className="relative aspect-square bg-[#F5F5F7] p-6">
                 <Image
                   src={product.image}
                   alt={product.name}
@@ -67,35 +61,35 @@ export function ProductDetailModal({
                 />
               </div>
 
-              <div className="flex flex-col justify-between p-6 sm:p-7">
+              <div className="flex flex-col justify-between p-6 sm:p-8">
                 <div>
-                  <span className="inline-block rounded-full bg-[#F6F7F8] px-3 py-1 text-[11px] font-medium text-[#5C6773]">
+                  <span className="inline-block rounded-full bg-[#F5F5F7] px-3 py-1 text-[11px] font-medium text-[#6E6E73]">
                     {product.categoryLabel} · {product.availability}
                   </span>
-                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-[#161B20]">
+                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-[#0A0A0C]">
                     {product.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5C6773]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#6E6E73]">
                     {product.shortSpec}
                   </p>
 
-                  <ul className="mt-4 space-y-2 border-t border-[#161B20]/8 pt-4 text-xs text-[#161B20]/85">
+                  <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-[#0A0A0C]">
                     {product.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2D74DA]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071E3]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 border-t border-[#161B20]/8 pt-4">
+                <div className="mt-6 border-t border-black/[0.06] pt-4">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-base font-semibold text-[#161B20]">
+                    <span className="text-sm font-semibold text-[#0A0A0C]">
                       {product.pricePlaceholder}
                     </span>
                     {product.originalPricePlaceholder && (
-                      <span className="text-xs text-[#5C6773] line-through">
+                      <span className="text-xs text-[#9A9AA0] line-through">
                         {product.originalPricePlaceholder}
                       </span>
                     )}
@@ -107,13 +101,13 @@ export function ProductDetailModal({
                       onClick={() => onAddEnquiry(product)}
                       className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold transition-colors ${
                         isAdded
-                          ? "bg-[#27D0D8]/25 text-[#161B20]"
-                          : "bg-[#161B20] text-white hover:bg-[#2D74DA]"
+                          ? "bg-[#08A85B]/15 text-[#08A85B]"
+                          : "bg-[#0A0A0C] text-white hover:bg-[#222226]"
                       }`}
                     >
                       {isAdded ? (
                         <>
-                          <Check className="h-4 w-4 text-[#2D74DA]" />
+                          <Check className="h-4 w-4" />
                           <span>Added to Enquiry</span>
                         </>
                       ) : (
@@ -130,9 +124,9 @@ export function ProductDetailModal({
                       )})`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#161B20]/15 px-4 py-3 text-xs font-medium text-[#161B20] transition-colors hover:border-[#2D74DA] hover:text-[#2D74DA]"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F5F5F7] px-4 py-3 text-xs font-semibold text-[#0A0A0C] transition-colors hover:bg-[#ECECEF]"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4 text-[#08A85B]" />
                       <span>WhatsApp</span>
                     </a>
                   </div>
@@ -175,7 +169,7 @@ export function EnquiryDrawer({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex justify-end bg-[#161B20]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.aside
@@ -186,12 +180,12 @@ export function EnquiryDrawer({
             onClick={(e) => e.stopPropagation()}
             className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#161B20]/8 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-5">
               <div>
-                <h3 className="text-lg font-semibold text-[#161B20]">
+                <h3 className="text-lg font-semibold text-[#0A0A0C]">
                   Enquiry List ({items.length})
                 </h3>
-                <p className="text-xs text-[#5C6773]">
+                <p className="text-xs text-[#6E6E73]">
                   Select hardware or services to request pricing & availability
                 </p>
               </div>
@@ -199,7 +193,7 @@ export function EnquiryDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close enquiry drawer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F7F8] text-[#161B20] hover:bg-[#ECEFF2]"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F7] text-[#0A0A0C] hover:bg-[#ECECEF]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -208,10 +202,10 @@ export function EnquiryDrawer({
             <div className="flex-1 overflow-y-auto p-6">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <p className="text-sm font-medium text-[#161B20]">
+                  <p className="text-sm font-semibold text-[#0A0A0C]">
                     Your enquiry list is empty
                   </p>
-                  <p className="mt-1.5 max-w-xs text-xs text-[#5C6773]">
+                  <p className="mt-1.5 max-w-xs text-xs text-[#6E6E73]">
                     Add products from the catalog or request a custom quote
                     directly.
                   </p>
@@ -221,7 +215,7 @@ export function EnquiryDrawer({
                   {items.map((item) => (
                     <li
                       key={item.id}
-                      className="flex items-center gap-3.5 rounded-2xl border border-[#161B20]/8 bg-[#F6F7F8] p-3"
+                      className="flex items-center gap-3.5 rounded-2xl bg-[#F5F5F7] p-3"
                     >
                       <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
                         <Image
@@ -233,10 +227,10 @@ export function EnquiryDrawer({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#161B20]">
+                        <p className="truncate text-sm font-semibold text-[#0A0A0C]">
                           {item.name}
                         </p>
-                        <p className="text-xs text-[#5C6773]">
+                        <p className="text-xs text-[#6E6E73]">
                           {item.categoryLabel}
                         </p>
                       </div>
@@ -244,7 +238,7 @@ export function EnquiryDrawer({
                         type="button"
                         onClick={() => onRemoveItem(item.id)}
                         aria-label={`Remove ${item.name}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-[#5C6773] transition-colors hover:bg-white hover:text-[#161B20]"
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E6E73] transition-colors hover:bg-white hover:text-[#0A0A0C]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -254,7 +248,7 @@ export function EnquiryDrawer({
               )}
             </div>
 
-            <div className="border-t border-[#161B20]/8 bg-[#F6F7F8] p-6">
+            <div className="border-t border-black/[0.06] bg-[#F5F5F7] p-6">
               <a
                 href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
                   `Hello Gem Computers, I would like to enquire about: ${summarySubject}`
@@ -262,9 +256,9 @@ export function EnquiryDrawer({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#161B20] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2D74DA]"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0A0A0C] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#222226]"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4 text-[#08A85B]" />
                 <span>
                   Enquire via WhatsApp{" "}
                   {items.length > 0 ? `(${items.length} Item(s))` : ""}

@@ -1,43 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  /* Surfaces */
+  /* Flighty / Apple-inspired Monochrome Surfaces */
   --bg-canvas: #ffffff;
-  --bg-studio: #f6f7f8;
-  --bg-elevated: #eceff2;
-  --banner-dark: #161b20;
-  --banner-teal: #16343b;
+  --bg-surface: #f5f5f7;
+  --bg-elevated: #ececef;
 
   /* Typography */
-  --ink-primary: #161b20;
-  --ink-secondary: #5c6773;
-  --ink-on-dark: #f4f6f8;
+  --ink-primary: #0a0a0c;
+  --ink-secondary: #6e6e73;
+  --ink-muted: #9a9aa0;
 
-  /* Gem Computers Brand Accents (derived from logo) */
-  --brand-blue: #2d74da;
-  --brand-cyan: #27d0d8;
-  --brand-emerald: #26a66b;
-  --brand-gradient: linear-gradient(135deg, #2d74da 0%, #27d0d8 52%, #26a66b 100%);
-
-  /* Borders */
-  --border-subtle: rgba(22, 27, 32, 0.08);
-  --border-strong: rgba(22, 27, 32, 0.16);
+  /* Sparse Signal Accents */
+  --accent-blue: #0071e3;
+  --accent-cyan: #0ea5e9;
+  --accent-emerald: #08a85b;
 
   /* Fonts */
-  --font-plus-jakarta: "Plus Jakarta Sans", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
-  --color-studio: var(--bg-studio);
+  --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
   --color-ink: var(--ink-primary);
   --color-slate: var(--ink-secondary);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-cyan: var(--brand-cyan);
-  --color-brand-emerald: var(--brand-emerald);
-  --color-banner-teal: var(--banner-teal);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-emerald: var(--accent-emerald);
   --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-jetbrains-mono);
 }
@@ -64,30 +56,30 @@ html {
   color: var(--ink-primary);
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 108px;
+  scroll-padding-top: 96px;
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-studio);
+  background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd2d9;
-  border-radius: 4px;
+  background: #d2d2d7;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-secondary);
+  background: #86868b;
 }
 
 @media (prefers-reduced-motion: reduce) {
