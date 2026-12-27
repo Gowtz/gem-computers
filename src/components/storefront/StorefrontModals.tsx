@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, MessageCircle, Plus, Trash2, X } from "lucide-react";
+import { Check, MessageCircle, Package, Plus, Trash2, X } from "lucide-react";
 import { BUSINESS_INFO, ProductItem } from "@/data/storefront";
 
 /* -------------------------------------------------------------------------- */
@@ -52,13 +52,20 @@ export function ProductDetailModal({
 
             <div className="grid sm:grid-cols-2">
               <div className="relative aspect-square bg-[#F5F5F7] p-6">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 320px"
-                  className="object-contain p-6"
-                />
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 320px"
+                    className="object-contain p-6"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#9A9AA0]">
+                    <Package className="h-10 w-10 stroke-[1.5]" />
+                    <span className="text-xs font-medium">No image</span>
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-col justify-between p-6 sm:p-8">
@@ -218,13 +225,19 @@ export function EnquiryDrawer({
                       className="flex items-center gap-3.5 rounded-2xl bg-[#F5F5F7] p-3"
                     >
                       <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="64px"
-                          className="object-contain p-2"
-                        />
+                        {item.image ? (
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="64px"
+                            className="object-contain p-2"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-[#9A9AA0]">
+                            <Package className="h-5 w-5 stroke-[1.5]" />
+                          </div>
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-[#0A0A0C]">

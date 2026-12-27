@@ -129,18 +129,12 @@ export const CATEGORIES: CategoryItem[] = [
   },
 ];
 
-export type ProductFilter =
-  | "All"
-  | "Laptops"
-  | "Desktops"
-  | "Components"
-  | "Peripherals"
-  | "Networking & CCTV";
+export type ProductFilter = string;
 
 export interface ProductItem {
   id: string;
   name: string;
-  category: Exclude<ProductFilter, "All">;
+  category: string;
   categoryLabel: string;
   image: string;
   /** Editable placeholder price text — replace with live pricing */
