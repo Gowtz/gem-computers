@@ -2,15 +2,15 @@
 
 import React, { useMemo } from "react";
 import Image from "next/image";
-import { Check, Plus } from "lucide-react";
+import { Check, Package, Plus } from "lucide-react";
 import {
-  FEATURED_PRODUCTS,
-  PRODUCT_FILTERS,
   ProductFilter,
   ProductItem,
 } from "@/data/storefront";
 
 interface ProductsSectionProps {
+  products: ProductItem[];
+  categories: string[];
   activeFilter: ProductFilter;
   onFilterChange: (filter: ProductFilter) => void;
   onViewDetails: (product: ProductItem) => void;
@@ -19,16 +19,26 @@ interface ProductsSectionProps {
 }
 
 export function ProductsSection({
+  products,
+  categories,
   activeFilter,
   onFilterChange,
   onViewDetails,
   onEnquireProduct,
   enquiryIds,
 }: ProductsSectionProps) {
+  const filterTabs = useMemo(() => {
+    const unique = new Set<string>(categories);
+    for (const p of products) {
+      if (p.category) unique.add(p.category);
+    }
+    return ["All", ...Array.from(unique)];
+  }, [categories, products]);
+
   const filteredProducts = useMemo(() => {
-    if (activeFilter === "All") return FEATURED_PRODUCTS;
-    return FEATURED_PRODUCTS.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
+    if (activeFilter === "All") return products;
+    return products.filter((p) => p.category === activeFilter);
+  }, [products, activeFilter]);
 
   return (
     <section id="products" className="bg-[#F5F5F7] py-20 sm:py-28">
@@ -49,7 +59,7 @@ export function ProductsSection({
             aria-label="Filter products by category"
             className="flex flex-wrap gap-2"
           >
-            {PRODUCT_FILTERS.map((filter) => {
+            {filterTabs.map((filter) => {
               const active = activeFilter === filter;
               return (
                 <button
@@ -86,14 +96,21 @@ export function ProductsSection({
                     onClick={() => onViewDetails(product)}
                     className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F5F5F7] focus:outline-none"
                   >
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      loading="lazy"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                    {product.image ? (
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        loading="lazy"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-[#9A9AA0]">
+                        <Package className="h-8 w-8 stroke-[1.5]" />
+                        <span className="text-[11px] font-medium">No image</span>
+                      </div>
+                    )}
                   </button>
 
                   <div className="mt-5">

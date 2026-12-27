@@ -32,6 +32,23 @@
   --color-accent-emerald: var(--accent-emerald);
   --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-jetbrains-mono);
+
+  /* Scoped shadcn/ui Zinc tokens for /admin (mapped via .admin-theme-root) */
+  --color-adm-bg: var(--adm-background);
+  --color-adm-subtle: var(--adm-subtle);
+  --color-adm-card: var(--adm-card);
+  --color-adm-fg: var(--adm-foreground);
+  --color-adm-muted: var(--adm-muted);
+  --color-adm-muted-fg: var(--adm-muted-foreground);
+  --color-adm-border: var(--adm-border);
+  --color-adm-input: var(--adm-input);
+  --color-adm-ring: var(--adm-ring);
+  --color-adm-primary: var(--adm-primary);
+  --color-adm-primary-fg: var(--adm-primary-foreground);
+  --color-adm-secondary: var(--adm-secondary);
+  --color-adm-secondary-fg: var(--adm-secondary-foreground);
+  --color-adm-destructive: var(--adm-destructive);
+  --color-adm-destructive-fg: var(--adm-destructive-foreground);
 }
 
 html.lenis,
@@ -96,4 +113,55 @@ body {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scoped shadcn/ui Zinc Tokens for /admin (never affects public storefront)  */
+/* -------------------------------------------------------------------------- */
+
+.admin-theme-root,
+.admin-theme-root[data-admin-theme="light"] {
+  color-scheme: light;
+  --adm-background: #ffffff;
+  --adm-subtle: #fafafa;
+  --adm-card: #ffffff;
+  --adm-foreground: #09090b;
+  --adm-muted: #f4f4f5;
+  --adm-muted-foreground: #71717a;
+  --adm-border: #e4e4e7;
+  --adm-input: #e4e4e7;
+  --adm-ring: #18181b;
+  --adm-primary: #18181b;
+  --adm-primary-foreground: #fafafa;
+  --adm-secondary: #f4f4f5;
+  --adm-secondary-foreground: #18181b;
+  --adm-destructive: #dc2626;
+  --adm-destructive-foreground: #fafafa;
+  --adm-switch-off: #d4d4d8;
+  --adm-switch-on: #16a34a;
+  background-color: var(--adm-subtle);
+  color: var(--adm-foreground);
+}
+
+.admin-theme-root[data-admin-theme="dark"] {
+  color-scheme: dark;
+  --adm-background: #09090b;
+  --adm-subtle: #09090b;
+  --adm-card: #0c0c0f;
+  --adm-foreground: #fafafa;
+  --adm-muted: #18181b;
+  --adm-muted-foreground: #a1a1aa;
+  --adm-border: #27272a;
+  --adm-input: #27272a;
+  --adm-ring: #d4d4d8;
+  --adm-primary: #fafafa;
+  --adm-primary-foreground: #09090b;
+  --adm-secondary: #18181b;
+  --adm-secondary-foreground: #fafafa;
+  --adm-destructive: #ef4444;
+  --adm-destructive-foreground: #fafafa;
+  --adm-switch-off: #3f3f46;
+  --adm-switch-on: #22c55e;
+  background-color: var(--adm-subtle);
+  color: var(--adm-foreground);
 }
